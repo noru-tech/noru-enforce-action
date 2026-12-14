@@ -37,11 +37,11 @@ reviewable file plan.
 
 `@v0` follows the newest 0.x release. To take changes only when you
 choose to, pin a full commit SHA and keep the version as a comment, for example
-`uses: noru-tech/noru-enforce-action@<commit-sha> # v0.17.0`. Resolve the commit a release tag points
+`uses: noru-tech/noru-enforce-action@<commit-sha> # v0.17.1`. Resolve the commit a release tag points
 at with:
 
 ```bash
-git ls-remote https://github.com/noru-tech/noru-enforce-action 'refs/tags/v0.17.0^{}'
+git ls-remote https://github.com/noru-tech/noru-enforce-action 'refs/tags/v0.17.1^{}'
 ```
 
 ## Permissions
@@ -58,8 +58,8 @@ The action has no network step and reads no Noru credential; it validates the ch
 > `scripts/publish_actions.py` on every release: do not edit it here, changes land upstream
 > and the next release overwrites this tree. Issues: https://github.com/noru-tech/noru-grc-engineering/issues
 >
-> `uses: noru-tech/noru-enforce-action@v0.17.0` and
-> `uses: noru-tech/noru-grc-engineering/actions/enforce@v0.17.0`
+> `uses: noru-tech/noru-enforce-action@v0.17.1` and
+> `uses: noru-tech/noru-grc-engineering/actions/enforce@v0.17.1`
 > are the same code at the same version. The toolkit the action runs (`scripts/`,
 > `plugins/`, `contract/`) is copied verbatim from that tag. `@v0`
 > follows the newest 0.x release.
@@ -92,7 +92,7 @@ Invalid records, tooling failures, credential exposure and expired exceptions ca
 baselined. The action has no network step, reads no Noru credential and publishes nothing.
 Publication stays behind each piece's own `diff`, confirmation and `push`, or the narrow exception
 of a plan reviewed on the merged pull request
-([CI mode](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.0/docs/ci-mode.md#confirmation-by-a-reviewed-plan)).
+([CI mode](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.1/docs/ci-mode.md#confirmation-by-a-reviewed-plan)).
 
 ## Usage
 
@@ -154,7 +154,7 @@ exits, so `if: always()` can pick it up:
   with:
     as-of: ${{ steps.clock.outputs.date }}
 - if: always()
-  uses: actions/upload-artifact@v4
+  uses: actions/upload-artifact@v7
   with:
     name: noru-grc-enforcement
     path: ${{ steps.enforce.outputs.report }}
@@ -197,14 +197,14 @@ that verification; pin a release tag from
 [the releases page](https://github.com/noru-tech/noru-grc-engineering/releases) or a commit SHA to
 take changes only when you choose to. The Marketplace repository is generated from the source
 repository on every release, and both forms at the same tag are the same code. Every plugin and
-action in the toolkit shares one version number, listed in the [changelog](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.0/CHANGELOG.md).
+action in the toolkit shares one version number, listed in the [changelog](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.1/CHANGELOG.md).
 
 ## Support and contributing
 
 How enforcement fits the rest of the workflow, including the ruleset, CODEOWNERS and the derived
-worklist, is in [`docs/repository-enforcement.md`](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.0/docs/repository-enforcement.md). The
+worklist, is in [`docs/repository-enforcement.md`](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.1/docs/repository-enforcement.md). The
 action is built and tested in
 [`noru-tech/noru-grc-engineering`](https://github.com/noru-tech/noru-grc-engineering), which
-also holds the [contribution guide](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.0/CONTRIBUTING.md) and the
-[security policy](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.0/SECURITY.md). Open issues and pull requests there, not in the Marketplace
+also holds the [contribution guide](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.1/CONTRIBUTING.md) and the
+[security policy](https://github.com/noru-tech/noru-grc-engineering/blob/v0.17.1/SECURITY.md). Open issues and pull requests there, not in the Marketplace
 repository, whose tree is overwritten on every release.
